@@ -25,6 +25,7 @@ from .scaling import (
     MODE_SHORTER,
     MODE_TOTAL_PIXELS,
     MODE_WIDTH,
+    METHOD_LANCZOS,
     SCALE_METHODS,
     SCALE_MODES,
     apply_scale,
@@ -49,6 +50,8 @@ _KIT_CONFIG = {
         "match": "匹配图像",
         "match_mask": "匹配遮罩",
         "gallery": "图库",
+        "image_paths": "图像路径",
+        "图像列表": "图像列表",
     },
     "sections": [],
     "visibility": [
@@ -214,7 +217,7 @@ class ImagesLoad:
         return {
             "required": {
                 "scale_mode": (SCALE_MODES, {"default": MODE_NONE}),
-                "scale_method": (SCALE_METHODS, {"default": "lanczos"}),
+                "scale_method": (SCALE_METHODS, {"default": METHOD_LANCZOS}),
                 "megapixels": (
                     "FLOAT",
                     {"default": 1.0, "min": 0.01, "max": 16.0, "step": 0.01},

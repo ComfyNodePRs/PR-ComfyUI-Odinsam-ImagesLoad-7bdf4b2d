@@ -47,7 +47,7 @@ const MATCH_INPUTS = [
 
 const DEFAULTS = {
     scale_mode: MODE_NONE,
-    scale_method: "lanczos",
+    scale_method: "兰索斯",
     megapixels: 1,
     resolution_steps: 1,
     multiplier: 1,
@@ -58,6 +58,50 @@ const DEFAULTS = {
     multiple: 8,
     crop: "不裁切",
 };
+
+/** 界面读 label，不读内部名。 */
+const LABELS = {
+    scale_mode: "缩放方式",
+    scale_method: "缩放算法",
+    megapixels: "像素数量",
+    resolution_steps: "分辨率步数",
+    multiplier: "倍数",
+    width: "宽度",
+    height: "高度",
+    longer_size: "最长边",
+    shorter_size: "最短边",
+    multiple: "倍数对齐",
+    crop: "裁切",
+    image_paths: "图像路径",
+    gallery: "图库",
+    match: "匹配图像",
+    match_mask: "匹配遮罩",
+    图像列表: "图像列表",
+};
+
+/**
+ * @param {object} node
+ */
+function applyLabels(node) {
+    for (const widget of node.widgets || []) {
+        const text = LABELS[widget?.name];
+        if (!text) continue;
+        widget.label = text;
+        widget.displayLabel = text;
+    }
+    for (const input of node.inputs || []) {
+        const text = LABELS[input?.name];
+        if (!text) continue;
+        input.label = text;
+        input.displayLabel = text;
+    }
+    for (const output of node.outputs || []) {
+        const text = LABELS[output?.name];
+        if (!text) continue;
+        output.label = text;
+        output.displayLabel = text;
+    }
+}
 
 const STYLES = `
 .odinsam-mil-container {
@@ -217,6 +261,7 @@ function applyScaleVisibility(node) {
     }
     syncMatchInputs(node, mode === MODE_MATCH);
     hidePaths(node);
+    applyLabels(node);
     node.fitImagesLoadGallery?.();
     node.setDirtyCanvas?.(true, true);
 }

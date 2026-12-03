@@ -30,7 +30,32 @@ SCALE_MODES = [
     MODE_MULTIPLE,
 ]
 
-SCALE_METHODS = ["nearest-exact", "bilinear", "area", "bicubic", "lanczos"]
+METHOD_NEAREST = "最近邻"
+METHOD_BILINEAR = "双线性"
+METHOD_AREA = "区域"
+METHOD_BICUBIC = "双三次"
+METHOD_LANCZOS = "兰索斯"
+
+SCALE_METHODS = [
+    METHOD_NEAREST,
+    METHOD_BILINEAR,
+    METHOD_AREA,
+    METHOD_BICUBIC,
+    METHOD_LANCZOS,
+]
+
+_METHOD_TO_OFFICIAL = {
+    METHOD_NEAREST: "nearest-exact",
+    METHOD_BILINEAR: "bilinear",
+    METHOD_AREA: "area",
+    METHOD_BICUBIC: "bicubic",
+    METHOD_LANCZOS: "lanczos",
+    "nearest-exact": "nearest-exact",
+    "bilinear": "bilinear",
+    "area": "area",
+    "bicubic": "bicubic",
+    "lanczos": "lanczos",
+}
 
 CROP_DISABLED = "不裁切"
 CROP_CENTER = "居中"
@@ -39,6 +64,11 @@ _CROP_TO_OFFICIAL = {
     CROP_DISABLED: "disabled",
     CROP_CENTER: "center",
 }
+
+
+def official_method(method: str) -> str:
+    """界面中文算法名 → 官方 common_upscale 的 method。"""
+    return _METHOD_TO_OFFICIAL.get(method, "lanczos")
 
 
 def official_crop(crop: str) -> str:
@@ -189,6 +219,7 @@ def apply_scale(
     match_mask=None,
 ):
     """按缩放方式处理。不缩放时原图返回。匹配模式优先用图像，没有图像时用遮罩。"""
+    scale_method = official_method(scale_method)
     if scale_mode == MODE_NONE:
         return image
     if scale_mode == MODE_TOTAL_PIXELS:
